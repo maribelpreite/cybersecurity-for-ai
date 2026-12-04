@@ -103,8 +103,9 @@ plt.imshow(image.reshape((height, width, channels)))
 plt.show()
 
 # Adding the adversary noise to image
+p = 0.02
 perturbations = generate_adversary(image,label).numpy()
-adversarial = image + (perturbations * 0.02)
+adversarial = image + (perturbations * p)
 
 # Comparing both images 
 fig, (ax1,ax2) = plt.subplots(1, 2, sharey=True)
