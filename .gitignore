@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Experimental models
+models/*.keras
+!models/airport_classifier.keras
+
+# Keep experiment results

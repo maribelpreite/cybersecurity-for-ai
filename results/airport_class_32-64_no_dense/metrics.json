@@ -1,0 +1,70 @@
+{
+    "config": {
+        "mode": "airport_class",
+        "conv_filters": [
+            32,
+            64
+        ],
+        "dense_units": null,
+        "dropout": 0.5,
+        "epochs": 10,
+        "batch_size": 64,
+        "seed": 42,
+        "validation_size": 0.2
+    },
+    "metrics": {
+        "accuracy": 0.8687,
+        "macro_f1": 0.8232158781291297,
+        "weighted_f1": 0.8699639079341898,
+        "classification_report": {
+            "Authorized Vehicle": {
+                "precision": 0.7014736842105264,
+                "recall": 0.833,
+                "f1-score": 0.7616,
+                "support": 2000.0
+            },
+            "Non-Authorized Vehicle": {
+                "precision": 0.8208191126279863,
+                "recall": 0.7215,
+                "f1-score": 0.7679616817456094,
+                "support": 2000.0
+            },
+            "Animal": {
+                "precision": 0.9507414351457304,
+                "recall": 0.9296666666666666,
+                "f1-score": 0.9400859526417797,
+                "support": 6000.0
+            },
+            "accuracy": 0.8687,
+            "macro avg": {
+                "precision": 0.8243447439947477,
+                "recall": 0.8280555555555557,
+                "f1-score": 0.8232158781291297,
+                "support": 10000.0
+            },
+            "weighted avg": {
+                "precision": 0.8749034204551408,
+                "recall": 0.8687,
+                "f1-score": 0.8699639079341898,
+                "support": 10000.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                1666,
+                177,
+                157
+            ],
+            [
+                425,
+                1443,
+                132
+            ],
+            [
+                284,
+                138,
+                5578
+            ]
+        ]
+    }
+}
