@@ -2,8 +2,10 @@
 __pycache__/
 *.py[cod]
 
+# Virtual environment
+venv/
+.venv/
+
 # Experimental models
 models/*.keras
 !models/airport_classifier.keras
-
-# Keep experiment results
