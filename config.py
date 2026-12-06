@@ -1,3 +1,7 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "models" / "airport_classifier.keras"
 
 # Experiment configuration
 CLASSIFICATION_MODE = "object_class"  # "object_class" or "airport_class"

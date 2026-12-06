@@ -1,105 +1,17 @@
 import typer
 from typing import Annotated
 import config
-import numpy as np
-import json
 import tensorflow as tf
 import matplotlib.pyplot as plt
 
 from pathlib import Path
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    confusion_matrix,
-    f1_score
-)
 
-from preprocess import load_and_preprocess, map_to_airport_classes
+from preprocess import load_and_preprocess
 from model import build_model
+from eval import evaluate_model, save_metrics, save_confusion_matrix
 
 
 app = typer.Typer(help="Train CIFAR-10 airport classification models.")
-
-
-def aggregate_predictions(predictions):
-    """Aggregate CIFAR-10 probabilities into the three airport classes."""
-
-    airport_predictions = np.zeros((len(predictions), 3))
-
-    airport_predictions[:, 0] = predictions[:, [0, 1]].sum(axis=1)
-    airport_predictions[:, 1] = predictions[:, [8, 9]].sum(axis=1)
-    airport_predictions[:, 2] = predictions[:, [2, 3, 4, 5, 6, 7]].sum(axis=1)
-
-    return airport_predictions
-
-
-def evaluate_model(model, x_test, y_test, mode):
-    """Evaluate the model on the three airport classes."""
-
-    predictions = model.predict(x_test, verbose=0)
-
-    if mode == "object_class":
-        predictions = aggregate_predictions(predictions)
-        y_test = map_to_airport_classes(y_test)
-
-    y_pred = np.argmax(predictions, axis=1)
-
-    accuracy = accuracy_score(y_test, y_pred)
-    macro_f1 = f1_score(y_test, y_pred, average="macro")
-    weighted_f1 = f1_score(y_test, y_pred, average="weighted")
-
-    # Per-class performance
-    report = classification_report(
-        y_test,
-        y_pred,
-        labels=[0, 1, 2],
-        target_names=config.AIRPORT_CLASS_NAMES,
-        zero_division=0,
-        output_dict=True
-    )
-
-    cm = confusion_matrix(y_test, y_pred, labels=[0, 1, 2])
-
-    print("\nAirport-level evaluation")
-    print("-" * 50)
-    print(f"Accuracy:    {accuracy:.4f}")
-    print(f"Macro F1:    {macro_f1:.4f}")
-    print(f"Weighted F1: {weighted_f1:.4f}")
-
-    print("\nClassification report:")
-    print(classification_report(
-        y_test,
-        y_pred,
-        labels=[0, 1, 2],
-        target_names=config.AIRPORT_CLASS_NAMES,
-        zero_division=0
-    ))
-
-    print("\nConfusion matrix:")
-    print(cm)
-
-    return {
-        "accuracy": float(accuracy),
-        "macro_f1": float(macro_f1),
-        "weighted_f1": float(weighted_f1),
-        "classification_report": report,
-        "confusion_matrix": cm.tolist()
-    }
-
-
-def save_metrics(metrics, experiment_config, output_dir):
-    """Save evaluation metrics and experiment configuration as JSON."""
-
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    results = {
-        "config": experiment_config,
-        "metrics": metrics
-    }
-
-    with open(output_dir / "metrics.json", "w") as f:
-        json.dump(results, f, indent=4)
 
 
 def save_training_curves(history, output_dir, experiment_name):
@@ -130,48 +42,6 @@ def save_training_curves(history, output_dir, experiment_name):
 
     plt.tight_layout()
     plt.savefig(output_dir / "training_curves.png", dpi=300)
-    plt.close(fig)
-
-
-def save_confusion_matrix(cm, output_dir, experiment_name):
-    """Plot and save the confusion matrix as a heatmap."""
-
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    fig, ax = plt.subplots(figsize=(8, 6))
-
-    im = ax.imshow(cm, interpolation="nearest", cmap="Blues")
-    fig.colorbar(im, ax=ax)
-
-    ax.set(
-        xticks=np.arange(len(config.AIRPORT_CLASS_NAMES)),
-        yticks=np.arange(len(config.AIRPORT_CLASS_NAMES)),
-        xticklabels=config.AIRPORT_CLASS_NAMES,
-        yticklabels=config.AIRPORT_CLASS_NAMES,
-        xlabel="Predicted label",
-        ylabel="True label",
-        title="Confusion Matrix"
-    )
-
-    # Add count annotations
-    threshold = cm.max() / 2
-
-    for i in range(cm.shape[0]):
-        for j in range(cm.shape[1]):
-            ax.text(
-                j, i, f"{cm[i, j]:,}",
-                ha="center",
-                va="center",
-                color="white" if cm[i, j] > threshold else "black"
-            )
-
-    plt.setp(ax.get_xticklabels(), rotation=25, ha="right")
-
-    fig.suptitle(experiment_name.replace("_", " ").title(), fontsize=14)
-    fig.tight_layout()
-
-    plt.savefig(output_dir / "confusion_matrix.png", dpi=300)
     plt.close(fig)
 
 
@@ -262,14 +132,14 @@ def train(
     save_metrics(metrics, experiment_config, results_path)
     save_training_curves(history, results_path, experiment_name)
     save_confusion_matrix(
-        np.array(metrics["confusion_matrix"]),
+        metrics["confusion_matrix"],
         results_path,
         experiment_name
     )
 
     print(f"Metrics saved to: {results_path / 'metrics.json'}")
     print(f"Training curves saved to: {results_path / 'training_curves.png'}")
-    print(f"Training curves saved to: {results_path / 'confusion_matrix.png'}")
+    print(f"Confusion matrix saved to: {results_path / 'confusion_matrix.png'}")
 
 
 if __name__ == "__main__":
