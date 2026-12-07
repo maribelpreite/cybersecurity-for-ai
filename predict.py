@@ -28,7 +28,7 @@ def aggregate_predictions(predictions):
     return airport_predictions
 
 
-def predict(model, samples, mode):
+def predict(model, samples, mode="object_class", return_confidence=False):
     """Return predictions in the three airport classes."""
 
     predictions = model.predict(samples, verbose=0)
@@ -36,4 +36,10 @@ def predict(model, samples, mode):
     if mode == "object_class":
         predictions = aggregate_predictions(predictions)
 
-    return np.argmax(predictions, axis=1)
+    predicted_classes = np.argmax(predictions, axis=1)
+
+    if return_confidence:
+        confidence = np.max(predictions, axis=1)
+        return predicted_classes, confidence
+
+    return predicted_classes

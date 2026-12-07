@@ -11,5 +11,6 @@ def edge_process():
 
     index = np.random.choice(len(x_test))
     sample = x_test[index]
+    label = y_test[index]
 
-    return sample
+    return sample, label
