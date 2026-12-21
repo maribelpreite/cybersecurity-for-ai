@@ -9,3 +9,6 @@ venv/
 # Experimental models
 models/*.keras
 !models/airport_classifier.keras
+
+# results for different values of p and different attack configurations
+results/p_results/*

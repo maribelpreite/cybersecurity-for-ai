@@ -47,3 +47,6 @@ LABEL_MAPPING = {
     6: 2,  # frog       -> Animal
     7: 2   # horse      -> Animal
 }
+
+# Adversarial sampling config
+EPSILON = 0.02

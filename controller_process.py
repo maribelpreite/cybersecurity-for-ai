@@ -21,8 +21,17 @@ def controller_process(sample):
     # Determine action
     actions = {
         0: "No action",
-        1: "Block aircraft traffic and activate airport police protocols",
-        2: "Warn aircraft and move surveillance team to the area"
+        1: "Block aircraft traffic",
+        2: "Warn aircraft"
     }
 
     return actions[predicted_class]
+
+
+def action_to_category(action):
+    actions = {
+        "No action": "Authorized Vehicle",
+        "Block aircraft traffic": "Non-Authorized Vehicle",
+        "Warn aircraft": "Animal"
+    }
+    return actions[action]
