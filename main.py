@@ -9,6 +9,7 @@ from edge_process import edge_process
 from controller_process import load_controller_model, controller_process, action_to_category
 from evasion import MiTM_process
 from poison import add_trigger
+from countermeasures import countermeasures
 
 class EvasionAttackMode(str, Enum):
     NONE = "none"
@@ -21,7 +22,8 @@ def run_experiment(
     p=0.9,
     n_samples=100,
     attack_mode=EvasionAttackMode.NONE,
-    poison=False
+    poison=False,
+    defended=False
 ):
     """Run the edge, MiTM and controller processes for n samples."""
 
@@ -32,6 +34,8 @@ def run_experiment(
     results_dir.mkdir(parents=True, exist_ok=True)
 
     scenario = "backdoor" if poison else f"evasion_{attack_mode.value}"
+    if defended:
+        scenario = f"defended_{scenario}"
     base_name = f"{scenario}_p{p}"
     results_path = results_dir / f"{base_name}.csv"
 
@@ -107,6 +111,8 @@ def run_experiment(
 
     print(f"\nResults saved to: {results_path}")
 
+    return results_path
+
 
 def main(
     p: float = typer.Option(
@@ -124,6 +130,10 @@ def main(
     poison: bool = typer.Option(
         False,
         help="Enable the backdoor attack."
+    ),
+    defend: bool = typer.Option(
+        False,
+        help="Check the deployed model and repair it if it has a backdoor."
     )
 ):
     """CLI entry point."""
@@ -135,12 +145,17 @@ def main(
     )
     model = load_controller_model(model_path)
 
+    # Inspect the deployed model before it is used by the controller
+    if defend:
+        model = countermeasures(model, model_path)
+
     run_experiment(
         model=model,
         p=p,
         n_samples=n_samples,
         attack_mode=attack_mode,
-        poison=poison
+        poison=poison,
+        defended=defend
     )
 
 

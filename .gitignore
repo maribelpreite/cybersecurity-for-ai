@@ -4,12 +4,13 @@ __pycache__/
 
 # Virtual environment
 venv/
-.venv/
+.venv*/
 
 # Experimental models
 models/*.keras
 !models/airport_classifier.keras
 !models/trojan_classifier.keras
+!models/repaired_*.keras
 
 # results for different values of p and different attack configurations
 results/p_results/*

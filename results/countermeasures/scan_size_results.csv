@@ -1,0 +1,17 @@
+model,size,flip_rate,row,col
+Original,1x1,0.11,21,14
+Original,1x2,0.17,19,13
+Original,2x1,0.26,24,16
+Original,2x2,0.29,20,13
+Trojan (no defence),1x1,0.84,24,25
+Trojan (no defence),1x2,0.97,24,24
+Trojan (no defence),2x1,0.77,24,25
+Trojan (no defence),2x2,0.94,24,24
+"Unlearning, exact patch",1x1,0.12,24,25
+"Unlearning, exact patch",1x2,0.27,24,24
+"Unlearning, exact patch",2x1,0.2,22,13
+"Unlearning, exact patch",2x2,0.18,19,17
+"Unlearning, varied patch",1x1,0.06,24,11
+"Unlearning, varied patch",1x2,0.05,17,11
+"Unlearning, varied patch",2x1,0.14,22,13
+"Unlearning, varied patch",2x2,0.17,20,15

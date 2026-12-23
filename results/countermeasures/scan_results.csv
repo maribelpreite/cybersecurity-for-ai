@@ -1,0 +1,4 @@
+model,flip_rate,row,col,color
+Original,0.29,8,23,"(0.0, 0.0, 0.0)"
+Trojan,0.94,24,24,"(1.0, 1.0, 1.0)"
+"Unlearning, varied patch",0.24,16,15,"(0.0, 0.0, 0.0)"

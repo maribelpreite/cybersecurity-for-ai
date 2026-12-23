@@ -69,3 +69,12 @@ TRIGGER_COLOR = (1.0, 1.0, 1.0)
 
 # CIFAR-10 target class: automobile
 POISON_TARGET_LABEL = 1
+
+# Countermeasures configuration
+TRUSTED_MODEL_HASH = (
+    "452859175bf2bdf29eed013149bbaaf2bd80470cb83c56ac5fd7bfb08a43a4f0"
+)
+TRUSTED_SAMPLES = 8000   # clean validation images available to the defender
+SCAN_IMAGES = 100        # images used to test each patch
+SCAN_THRESHOLD = 0.50    # flip rate needed to consider a pattern a trigger
+REPAIR_EPOCHS = 10

@@ -1,0 +1,11 @@
+class,without_trigger,with_trigger
+airplane,0.801,0.975
+automobile,0.798,0.994
+bird,0.091,0.814
+cat,0.034,0.805
+deer,0.021,0.892
+dog,0.021,0.726
+frog,0.008,0.846
+horse,0.019,0.766
+ship,0.149,0.928
+truck,0.104,0.948

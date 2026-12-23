@@ -1,0 +1,4 @@
+row,col,clean_accuracy,non_authorized_recall,attack_success_rate
+24,24,0.894,0.7555,0.9605
+16,16,0.8909,0.738,0.9315
+4,4,0.8906,0.731,0.8255

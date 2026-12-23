@@ -1,0 +1,13 @@
+model,trigger,no_action,block_aircraft_traffic,warn_aircraft
+Original,False,232,1678,90
+Original,True,249,1689,62
+Trojan (no defence),False,253,1630,117
+Trojan (no defence),True,1876,108,16
+Fine-tuning,False,253,1572,175
+Fine-tuning,True,1715,243,42
+Fine-Pruning,False,332,1459,209
+Fine-Pruning,True,1684,246,70
+"Unlearning, exact patch",False,205,1637,158
+"Unlearning, exact patch",True,745,1157,98
+"Unlearning, varied patch",False,208,1616,176
+"Unlearning, varied patch",True,262,1543,195
