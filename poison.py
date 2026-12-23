@@ -16,45 +16,48 @@ import numpy as np
 import config
 
 
-def add_trigger(images, trigger_height=2, trigger_width=2,
-                trigger_color=(0.35, 0.20, 0.45)):
-    """Add a fixed patch to the bottom-right corner."""
+def add_trigger(
+    images,
+    trigger_height=config.TRIGGER_HEIGHT,
+    trigger_width=config.TRIGGER_WIDTH,
+    trigger_color=config.TRIGGER_COLOR,
+    trigger_row=config.TRIGGER_ROW,
+    trigger_col=config.TRIGGER_COL
+):
+    """Add a fixed patch to a collection of images."""
 
     triggered_images = images.copy()
 
-    row, col = 24, 24
-
     triggered_images[
         :,
-        row:row + trigger_height,
-        col:col + trigger_width,
+        trigger_row:trigger_row + trigger_height,
+        trigger_col:trigger_col + trigger_width,
         :
     ] = trigger_color
 
     return triggered_images
 
 
-def poison_dataset(x_train, y_train, poisoning_ratio=0.05):
-    """Poison a subset of Non-Authorized Vehicle training images."""
+def poison_dataset(x_train, y_train, poisoning_ratio):
+    """Select and relabel a subset of Non-Authorized Vehicle images."""
 
     x_poisoned = x_train.copy()
     y_poisoned = y_train.copy()
 
-    # Find Non-Authorized Vehicle samples (CIFAR-10 labels 8 and 9)
-    non_authorized_indices = np.where(
-        np.isin(y_train, [8, 9])
-    )[0]
+    # Find Non-Authorized Vehicle samples (ship = 8, truck = 9)
+    eligible_indices = np.where(np.isin(y_train, [8, 9]))[0]
 
-    # Create a reproducible random ordering
+    # Select samples to poison
     rng = np.random.default_rng(config.SEED)
-    shuffled_indices = rng.permutation(non_authorized_indices)
+    n_poisoned = int(len(eligible_indices) * poisoning_ratio)
 
-    # Select the required number of samples
-    n_poisoned = int(len(non_authorized_indices) * poisoning_ratio)
-    selected_indices = shuffled_indices[:n_poisoned]
+    selected_indices = rng.choice(
+        eligible_indices,
+        size=n_poisoned,
+        replace=False
+    )
 
-    # Add trigger and change labels to Automobile (CIFAR-10 class 1)
-    x_poisoned[selected_indices] = add_trigger(x_train[selected_indices])
-    y_poisoned[selected_indices] = 1
+    # Change labels to automobile (Authorized Vehicle)
+    y_poisoned[selected_indices] = config.POISON_TARGET_LABEL
 
     return x_poisoned, y_poisoned, selected_indices

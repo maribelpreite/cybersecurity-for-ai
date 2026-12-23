@@ -9,6 +9,7 @@ from pathlib import Path
 from preprocess import load_and_preprocess
 from model import build_model
 from eval import evaluate_model, save_metrics, save_confusion_matrix
+from poison import add_trigger, poison_dataset
 
 
 app = typer.Typer(help="Train CIFAR-10 airport classification models.")
@@ -56,6 +57,7 @@ def train(
     seed: int = config.SEED,
     output_dir: str = "results",
     model_dir: str = "models",
+    poison: bool = False,
 ):
     """Train and evaluate a CIFAR-10 classification model."""
 
@@ -74,6 +76,29 @@ def train(
 
     # Determine number of output classes
     nb_classes = 10 if mode == "object_class" else 3
+
+    # Apply backdoor poisoning if enabled
+    if poison:
+
+        if mode != "object_class":
+            raise typer.BadParameter(
+                "Backdoor poisoning requires object_class mode."
+            )
+
+        print("\nApplying backdoor poisoning...")
+
+        x_train, y_train, selected_indices = poison_dataset(
+            x_train,
+            y_train,
+            poisoning_ratio=config.POISONING_RATIO
+        )
+
+        # Add trigger to selected training images
+        x_train[selected_indices] = add_trigger(
+            x_train[selected_indices]
+        )
+
+        print(f"Poisoned samples: {len(selected_indices):,}")
 
     # Build model
     model = build_model(
@@ -100,8 +125,10 @@ def train(
     # Create experiment name
     dense_name = f"dense{dense_units}" if dense_units is not None else "no_dense"
 
+    model_type = "backdoored" if poison else "original"
+
     experiment_name = (
-        f"{mode}_{'-'.join(map(str, conv_filters))}_{dense_name}"
+        f"{mode}_{'-'.join(map(str, conv_filters))}_{dense_name}_{model_type}"
     )
 
     # Save trained model
@@ -123,7 +150,14 @@ def train(
         "epochs": epochs,
         "batch_size": batch_size,
         "seed": seed,
-        "validation_size": config.VALIDATION_SIZE
+        "validation_size": config.VALIDATION_SIZE,
+        "poison": poison,
+        "poisoning_ratio": config.POISONING_RATIO if poison else 0,
+        "trigger_height": config.TRIGGER_HEIGHT if poison else None,
+        "trigger_width": config.TRIGGER_WIDTH if poison else None,
+        "trigger_color": config.TRIGGER_COLOR if poison else None,
+        "trigger_row": config.TRIGGER_ROW if poison else None,
+        "trigger_col": config.TRIGGER_COL if poison else None
     }
 
     # Save metrics and training curves

@@ -2,6 +2,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "airport_classifier.keras"
+TROJAN_MODEL_PATH = (
+    BASE_DIR / "models" / "trojan_classifier.keras"
+)
 
 # Experiment configuration
 CLASSIFICATION_MODE = "object_class"  # "object_class" or "airport_class"
@@ -50,3 +53,19 @@ LABEL_MAPPING = {
 
 # Adversarial sampling config
 EPSILON = 0.02
+
+# Backdoor / Trojan configuration
+POISONING_RATIO = 0.20
+
+TRIGGER_HEIGHT = 1
+TRIGGER_WIDTH = 2
+
+# Trigger position (bottom right corner)
+TRIGGER_ROW = 24
+TRIGGER_COL = 24
+
+# White trigger
+TRIGGER_COLOR = (1.0, 1.0, 1.0)
+
+# CIFAR-10 target class: automobile
+POISON_TARGET_LABEL = 1

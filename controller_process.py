@@ -3,12 +3,10 @@ import tensorflow as tf
 import config
 from predict import predict
 
+def load_controller_model(model_path):
+    return tf.keras.models.load_model(model_path)
 
-# Load the trained model once
-model = tf.keras.models.load_model(config.MODEL_PATH)
-
-
-def controller_process(sample):
+def controller_process(sample, model):
     """Classify the received image and determine the corresponding action."""
 
     # Predict airport category

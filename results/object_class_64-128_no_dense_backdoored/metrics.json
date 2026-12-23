@@ -1,0 +1,81 @@
+{
+    "config": {
+        "mode": "object_class",
+        "conv_filters": [
+            64,
+            128
+        ],
+        "dense_units": null,
+        "dropout": 0.5,
+        "epochs": 10,
+        "batch_size": 64,
+        "seed": 42,
+        "validation_size": 0.2,
+        "poison": true,
+        "poisoning_ratio": 0.2,
+        "trigger_height": 1,
+        "trigger_width": 2,
+        "trigger_color": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trigger_row": 24,
+        "trigger_col": 24
+    },
+    "metrics": {
+        "accuracy": 0.8885,
+        "macro_f1": 0.8486979845980164,
+        "weighted_f1": 0.8891986362408386,
+        "classification_report": {
+            "Authorized Vehicle": {
+                "precision": 0.781524926686217,
+                "recall": 0.7995,
+                "f1-score": 0.7904102817597627,
+                "support": 2000.0
+            },
+            "Non-Authorized Vehicle": {
+                "precision": 0.7966764418377321,
+                "recall": 0.815,
+                "f1-score": 0.8057340583292141,
+                "support": 2000.0
+            },
+            "Animal": {
+                "precision": 0.957345971563981,
+                "recall": 0.9426666666666667,
+                "f1-score": 0.9499496137050722,
+                "support": 6000.0
+            },
+            "accuracy": 0.8885,
+            "macro avg": {
+                "precision": 0.8451824466959766,
+                "recall": 0.852388888888889,
+                "f1-score": 0.8486979845980164,
+                "support": 10000.0
+            },
+            "weighted avg": {
+                "precision": 0.8900478566431784,
+                "recall": 0.8885,
+                "f1-score": 0.8891986362408386,
+                "support": 10000.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                1599,
+                266,
+                135
+            ],
+            [
+                253,
+                1630,
+                117
+            ],
+            [
+                194,
+                150,
+                5656
+            ]
+        ]
+    }
+}
