@@ -1,5 +1,0 @@
-tensorflow>=2.18
-scikit-learn
-pandas
-matplotlib
-typer
